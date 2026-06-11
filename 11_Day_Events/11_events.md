@@ -17,6 +17,37 @@
 [<< Day 10](../10_React_Project_Folder_Structure/10_react_project_folder_structure.md) | [Day 12 >>](../12_Day_Forms/12_forms.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_8.jpg)
+---
+
+## React 19.2.7 Update
+
+> React events still use camelCase handlers, but React 19.2.7 production code should avoid stale closures by using functional updates, `useCallback` only when needed, and `useEffectEvent` for non-reactive effect handlers.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Events](#events)
   - [What is an event?](#what-is-an-event)
@@ -121,7 +152,7 @@ Let's implement some more mouse and keyboard events.
 ```js
 // index.js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   state = {
@@ -205,8 +236,8 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-// we render the JSX element using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the JSX element using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

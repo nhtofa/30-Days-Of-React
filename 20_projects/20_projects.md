@@ -17,6 +17,37 @@
 [<< Day 19](../19_projects/19_projects.md) | [Day 21>>]()
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_20.jpg)
+---
+
+## React 19.2.7 Update
+
+> The project days now expect React 19.2.7 practices: Vite setup, `createRoot`, hook-first components, accessible UI, loading/error states, and production build checks.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Projects](#projects)
 - [Exercises](#exercises)

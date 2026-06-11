@@ -17,6 +17,34 @@
 [<< Day 25](../25_Custom_Hooks/25_custom_hooks.md) | [Day 27>>](../27_Ref/27_ref.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_26.jpg)
+---
+
+## React 19.2.7 Update
+
+> Context remains useful for app-wide values. React 19 lets you render `<SomeContext value={...}>` directly instead of always writing `<SomeContext.Provider>`, while memoized values still prevent unnecessary re-renders.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+const ThemeContext = createContext('light')
+
+function App() {
+  return (
+    <ThemeContext value='dark'>
+      <Dashboard />
+    </ThemeContext>
+  )
+}
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 # Context
 

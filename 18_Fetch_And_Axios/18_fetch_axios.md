@@ -17,6 +17,51 @@
 [<< Day 17](../17_React_Router/17_react_router.md) | [Day 19>>]()
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_18.jpg)
+---
+
+## React 19.2.7 Update
+
+> Fetching is still async JavaScript, but React 19.2.7 production code should use abortable requests, error boundaries, cache/server-data libraries, Suspense where appropriate, and secure API boundaries.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { useEffect, useState } from 'react'
+
+function useCountries() {
+  const [state, setState] = useState({ data: [], error: null, loading: true })
+
+  useEffect(() => {
+    const controller = new AbortController()
+    async function loadCountries() {
+      try {
+        const response = await fetch('https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags', {
+          signal: controller.signal,
+        })
+        if (!response.ok) throw new Error('Failed to load countries')
+        const data = await response.json()
+        setState({ data, error: null, loading: false })
+      } catch (error) {
+        if (error.name !== 'AbortError') setState({ data: [], error, loading: false })
+      }
+    }
+    loadCountries()
+    return () => controller.abort()
+  }, [])
+
+  return state
+}
+```
+
+### Production grade practices
+
+- Abort network requests during cleanup and guard against stale responses.
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Fetch and Axios](#fetch-and-axios)
   - [Fetch](#fetch)
@@ -34,7 +79,7 @@ Currently, JavaScript provides a fetch API to make HTTP requests. Fetch might no
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const Country = ({
   country: { name, capital, flag, languages, population, currency },
@@ -81,7 +126,7 @@ class App extends Component {
   }
 
   componentDidMount() {
-    const url = 'https://restcountries.eu/rest/v2/all'
+    const url = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     fetch(url)
       .then((response) => {
         return response.json()
@@ -116,7 +161,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -124,7 +169,7 @@ We can implement async and await and make the above code short and clean.
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const Country = ({
   country: { name, capital, flag, languages, population, currency },
@@ -175,7 +220,7 @@ class App extends Component {
   }
 
   fetchCountryData = async () => {
-    const url = 'https://restcountries.eu/rest/v2/all'
+    const url = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     const response = await fetch(url)
     const data = await response.json()
     this.setState({
@@ -202,7 +247,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -210,7 +255,7 @@ If we use async and await we handle the error using try and catch. Let's apply a
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const Country = ({ country: { name, flag, population } }) => {
   return (
@@ -243,7 +288,7 @@ class App extends Component {
   }
 
   fetchCountryData = async () => {
-    const url = 'https://restcountries.eu/rest/v2/all'
+    const url = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     try {
       const response = await fetch(url)
       const data = await response.json()
@@ -274,7 +319,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -288,7 +333,7 @@ Axios is a third party package and we need to install it using npm. It is the mo
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import axios from 'axios'
 
 const Country = ({
@@ -317,7 +362,7 @@ class App extends Component {
   }
 
   componentDidMount() {
-    const url = 'https://restcountries.eu/rest/v2/all'
+    const url = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     axios
       .get(url)
       .then((response) => {
@@ -349,7 +394,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -357,7 +402,7 @@ Let's also implement the axios fetching using async and await.
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import axios from 'axios'
 
 const Country = ({ country: { name, flag, population } }) => {
@@ -386,7 +431,7 @@ class App extends Component {
     this.fetchCountryData()
   }
   fetchCountryData = async () => {
-    const url = 'https://restcountries.eu/rest/v2/all'
+    const url = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     try {
       const response = await axios.get(url)
       const data = await response.data
@@ -417,7 +462,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

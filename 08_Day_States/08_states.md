@@ -17,6 +17,37 @@
 [<< Day 7](../07_Day_Class_Components/07_class_components.md) | [Day 9 >>](../09_Day_Conditional_Rendering/09_conditional_rendering.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_8.jpg)
+---
+
+## React 19.2.7 Update
+
+> The old class `state`/`setState` style works for legacy code; React 19.2.7 production code should use `useState`, `useReducer`, immutable updates, and transitions for expensive UI updates.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [States](#states)
   - [What is State?](#what-is-state)
@@ -44,7 +75,7 @@ We set an initial state inside the constructor or outside the constructor of a c
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends React.Component {
   // declaring state
@@ -62,7 +93,7 @@ class App extends React.Component {
   }
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -75,7 +106,7 @@ Now, let's add some methods which increase or decrease the value of count by cli
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 class App extends React.Component {
   // declaring state
   state = {
@@ -95,7 +126,7 @@ class App extends React.Component {
   }
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -104,7 +135,7 @@ If you understand the above example, adding minus one method will be easy. Let u
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 class App extends React.Component {
   // declaring state
   state = {
@@ -134,7 +165,7 @@ class App extends React.Component {
   }
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -143,7 +174,7 @@ Both button work well, but we need to re-structure the code well. Let us create 
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 class App extends React.Component {
   // declaring state
   state = {
@@ -179,7 +210,7 @@ class App extends React.Component {
   }
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -189,7 +220,7 @@ We can start by setting the initial state with cat then when it is clicked it wi
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 class App extends React.Component {
   // declaring state
   state = {
@@ -222,7 +253,7 @@ class App extends React.Component {
   }
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -231,7 +262,7 @@ Now, let's put all the codes we have so far and also let's implement state when 
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import asabenehImage from './images/asabeneh.jpg'
 
 // Fuction to show month date year
@@ -484,7 +515,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

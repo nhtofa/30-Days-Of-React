@@ -17,6 +17,33 @@
 [<< Day 25](../25_Custom_Hooks/25_custom_hooks.md) | [Day 27>>]()
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_27.jpg)
+---
+
+## React 19.2.7 Update
+
+> Refs are more direct in React 19.2.7: `ref` is available as a prop to function components, and callback refs can return cleanup functions. Avoid `findDOMNode`.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+function SearchInput({ ref }) {
+  return <input ref={ref} type='search' placeholder='Search' />
+}
+
+function App() {
+  const inputRef = useRef(null)
+  return <SearchInput ref={inputRef} />
+}
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 # useRef
 
@@ -32,7 +59,7 @@ Let's get data from uncontrolled input element.
 
 ```js
 import React, { useRef } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = (props) => {
   const ref = useRef(null)
@@ -51,7 +78,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -61,7 +88,7 @@ Using the useRef we can trigger the focus event on input.
 
 ```js
 import React, { useRef } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = (props) => {
   const ref = useRef(null)
@@ -79,7 +106,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -89,7 +116,7 @@ Don't touch the DOM when you develop a React application because React has its o
 
 ```js
 import React, { useRef } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = (props) => {
   const ref = useRef(null)
@@ -107,7 +134,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -117,7 +144,7 @@ We can access and style an element from the DOM tree. See the example below:
 
 ```js
 import React, { useRef } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = (props) => {
   const ref = useRef(null)
@@ -135,7 +162,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

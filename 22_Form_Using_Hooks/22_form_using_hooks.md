@@ -17,6 +17,52 @@
 [<< Day 21](../21_Introducing_Hooks/21_introducing_hooks.md) | [Day 23>>](../23_Fetching_Data_Using_Hooks/23_fetching_data_using_hooks.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_22.jpg)
+---
+
+## React 19.2.7 Update
+
+> Form hooks still work, but React 19.2.7 adds form Actions plus `useActionState`, `useFormStatus`, and `useOptimistic` for pending, error, and optimistic UI.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { useActionState } from 'react'
+import { useFormStatus } from 'react-dom'
+
+async function saveProfile(previousState, formData) {
+  const name = formData.get('name')?.toString().trim()
+  if (!name) return { error: 'Name is required' }
+  await api.saveProfile({ name })
+  return { message: 'Profile saved' }
+}
+
+function SubmitButton() {
+  const { pending } = useFormStatus()
+  return <button disabled={pending}>{pending ? 'Saving...' : 'Save'}</button>
+}
+
+function ProfileForm() {
+  const [state, formAction] = useActionState(saveProfile, null)
+  return (
+    <form action={formAction}>
+      <input name='name' aria-label='Name' />
+      <SubmitButton />
+      {state?.error && <p role='alert'>{state.error}</p>}
+    </form>
+  )
+}
+```
+
+### Production grade practices
+
+- Abort network requests during cleanup and guard against stale responses.
+- Validate on both client and server; never trust form data from the browser.
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Introducing React Hook](#introducing-react-hook)
   - [Basic Hooks](#basic-hooks)
@@ -88,7 +134,7 @@ The input element has many attributes such as value, name, id, placeholder, type
 
 ```js
 import React, { useState } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = (props) => {
   // initial state and method to update state
@@ -114,7 +160,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -128,7 +174,7 @@ As you can see we have four fields, if you we create a separate method to update
 
 ```js
 import React, { useState } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = (props) => {
   const initialState = {
@@ -208,7 +254,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -219,7 +265,7 @@ The above form handles only text types but do have different input field types. 
 ```js
 // index.js
 import React, { useState } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const options = [
   {
@@ -554,7 +600,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -577,7 +623,7 @@ In the following snippet of code, a validation has been implemented the first fi
 ```js
 // index.js
 import React, { useState } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const options = [
   {
@@ -940,7 +986,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

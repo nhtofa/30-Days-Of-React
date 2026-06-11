@@ -17,6 +17,37 @@
 [<< Day 3](../30-Days-Of-React/03_Day_Setting_Up/03_setting_up.md) | [Day 5 >>](../05_Day_Props/05_props.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_4.jpg)
+---
+
+## React 19.2.7 Update
+
+> Components are still the core idea, but React 19.2.7 production code should default to function components, pure rendering, composition, and explicit props instead of class-first examples.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Components](#components)
   - [Big picture of components](#big-picture-of-components)
@@ -197,7 +228,7 @@ Let's render first the _Header_ component.
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // Header Component
 const Header = () => (
@@ -213,8 +244,8 @@ const Header = () => (
 )
 
 const rootElement = document.getElementById('root')
-// we render the JSX element using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the JSX element using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<Header />)
 ```
 
@@ -223,7 +254,7 @@ Now, let's create an App component , that will wrap the Header, Main and Footer.
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import asabenehImage from './images/asabeneh.jpg'
 
 // Header Component
@@ -286,8 +317,8 @@ const App = () => (
 )
 
 const rootElement = document.getElementById('root')
-// we render the App component using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the App component using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -301,7 +332,7 @@ In this section we inject only strings
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const welcome = 'Welcome to 30 Days Of React'
 const title = 'Getting Started React'
@@ -327,8 +358,8 @@ const header = () => {
   )
 }
 const rootElement = document.getElementById('root')
-// we render the App component using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the App component using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<Header />)
 ```
 
@@ -436,8 +467,8 @@ const app = () => (
   </div>
 )
 
-// we render the App component using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the App component using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -466,7 +497,7 @@ The Button component is a dumb component, because it does not take any parameter
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // Hexadecimal color generator
 const hexaColor = () => {
@@ -482,8 +513,8 @@ const hexaColor = () => {
 const HexaColor = () => <div>{hexaColor()}</div>
 
 const rootElement = document.getElementById('root')
-// we render the App component using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the App component using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<HexaColor />)
 ```
 

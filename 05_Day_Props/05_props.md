@@ -17,6 +17,37 @@
 [<< Day 4](../04_Day_Component/04_components.md) | [Day 6 >>](../06_Day_Map_List_Keys/06_map_list_keys.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_5.jpg)
+---
+
+## React 19.2.7 Update
+
+> Props remain read-only, but production React 19.2.7 code should validate data at boundaries, pass stable primitives where possible, and model optional props with defaults in function parameters.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Props](#props)
   - [Props in Functional Component](#props-in-functional-component)
@@ -114,7 +145,7 @@ React props is an object which you get instantly when you create a React compone
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // Header Component
 const Header = (props) => {
@@ -146,7 +177,7 @@ const App = () => {
 
 const rootElement = document.getElementById('root')
 
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -156,7 +187,7 @@ Let's start with a simple example. In the example below, the welcome string has 
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // Header Component
 const Header = (props) => {
@@ -182,7 +213,7 @@ const App = () => {
 
 const rootElement = document.getElementById('root')
 
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -204,7 +235,7 @@ The data type of the props we pass an attribute to the component is a string.
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // Header Component
 const Header = (props) => {
@@ -240,7 +271,7 @@ const App = () => (
 )
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -263,7 +294,7 @@ As you can see from the above example, the value of the props are written static
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // Header Component
 const Header = (props) => (
@@ -304,7 +335,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -314,7 +345,7 @@ Let's use a number props to a component
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const Age = (props) => <div>The person is {props.age} years old.</div>
 const Weight = (props) => (
@@ -338,7 +369,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -348,7 +379,7 @@ We can pass boolean data types to a React component.
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const Status = (props) => {
   // ternary operator to check the status of the person
@@ -372,7 +403,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -382,7 +413,7 @@ In programming arrays and objects are the most frequently used data structure to
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const Skills = (props) => <ul>{props.skills}</ul>
 
@@ -393,7 +424,7 @@ const App = () => (
 )
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -401,7 +432,7 @@ If you see the result on the browser, the skills elements needs formatting. Ther
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // Skills Component
 const Skills = (props) => {
@@ -417,7 +448,7 @@ const App = () => (
 )
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -430,7 +461,7 @@ We can change the previous Header props to object. For the time being let's chan
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // Header Component
 const Header = (props) => {
@@ -461,8 +492,8 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-// we render the JSX element using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the JSX element using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -470,7 +501,7 @@ Now, let's change all the previous Header properties to an object.
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const showDate = (time) => {
   const months = [
@@ -531,7 +562,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -543,7 +574,7 @@ We can pass a function as props type to a React component. Let's see some exampl
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // A button component
 
@@ -563,8 +594,8 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-// we render the JSX element using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the JSX element using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -572,7 +603,7 @@ Even we can write a function inside the curly bracket
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // A button component
 
@@ -588,8 +619,8 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-// we render the JSX element using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the JSX element using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -597,7 +628,7 @@ Now, lets implement different functions as props
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // A button component
 
@@ -618,7 +649,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -630,7 +661,7 @@ This component shows month, date and year as an alert box.
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // Function to display time in Mon date, year format eg Oct 4, 2020
 const showDate = (time) => {
@@ -676,7 +707,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -688,7 +719,7 @@ By now, I believe you are a JavaScript ninja and you know about destructing arra
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const showDate = (time) => {
   const months = [
@@ -752,8 +783,8 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-// we render the JSX element using the ReactDOM package
-const root = ReactDOM.createRoot(rootElement)
+// we render the JSX element using the React 19 createRoot API
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -761,7 +792,7 @@ root.render(<App />)
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const showDate = (time) => {
   const months = [
@@ -831,7 +862,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -839,7 +870,7 @@ root.render(<App />)
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const showDate = (time) => {
   const months = [
@@ -908,7 +939,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -917,7 +948,7 @@ For instance in the Main component techs, user, greetPeople and handleTime props
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import asabenehImage from './images/asabeneh.jpg'
 
 // Fuction to show month date year
@@ -1069,7 +1100,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

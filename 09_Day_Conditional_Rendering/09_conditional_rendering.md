@@ -17,6 +17,37 @@
 [<< Day 8](../08_Day_States/08_states.md) | [Day 10 >>](../10_React_Project_Folder_Structure/10_react_project_folder_structure.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_9.jpg)
+---
+
+## React 19.2.7 Update
+
+> Conditional rendering is unchanged, but React 19.2.7 adds `<Activity />` for hiding and restoring parts of UI while preserving state; use it when you need inactive UI to keep state.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 # Conditional Rendering
 
@@ -29,7 +60,7 @@ In the code below, we have an initial state of loggedIn which is false. If the s
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // class based component
 class Header extends React.Component {
@@ -96,7 +127,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -105,7 +136,7 @@ Let's add a method which allow as to toggle the status of the user. We should ha
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // A button component
 const Button = ({ text, onClick, style }) => (
@@ -198,7 +229,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -211,7 +242,7 @@ Ternary operator is an an alternative for if else statement. However, there is m
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // A button component
 const Button = ({ text, onClick, style }) => (
@@ -302,7 +333,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -311,7 +342,7 @@ In addition to JSX, we can also conditionally render a component. Let's change t
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // A button component
 const Button = ({ text, onClick, style }) => (
@@ -409,7 +440,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -420,7 +451,7 @@ The && operator render the right JSX operand if the left operand(expression) is 
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // A button component
 const Button = ({ text, onClick, style }) => (
@@ -532,7 +563,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -541,7 +572,7 @@ In the previous section, we used alert box to greet people and also to display t
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // class based component
 class Header extends React.Component {
@@ -760,7 +791,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 ## Testimony

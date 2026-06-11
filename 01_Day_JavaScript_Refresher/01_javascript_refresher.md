@@ -19,6 +19,37 @@
 [<< Day 0](../readMe.md) | [Day 2 >>](../02_Day_Introduction_to_React/02_introduction_to_react.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_1.jpg)
+---
+
+## React 19.2.7 Update
+
+> React 19.2.7 still depends on strong modern JavaScript. Prefer `const`/`let`, immutable array/object updates, modules, optional chaining, nullish coalescing, async/await, and small pure functions before writing React components.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [JavaScript Refresher](#javascript-refresher)
   - [0. Adding JavaScript to a Web Page](#0-adding-javascript-to-a-web-page)
@@ -61,7 +92,7 @@
     - [If](#if)
     - [If Else](#if-else)
     - [If Else if Else](#if-else-if-else)
-    - [Switch](#switch)
+    - [Routes](#switch)
     - [Ternary Operators](#ternary-operators)
   - [💻 Exercises](#-exercises)
       - [Exercises: Level 1](#exercises-level-1)
@@ -1178,9 +1209,9 @@ if (weather === 'rainy') {
 }
 ```
 
-#### Switch
+#### Routes
 
-Switch is an alternative for **if else if else else**.
+Routes is an alternative for **if else if else else**.
 The switch statement starts with a _switch_ keyword followed by a parenthesis and code block. Inside the code block we will have different cases. Case block runs if the value in the switch statement parenthesis matches with the case value. The break statement is to terminate execution so the code execution does not go down after the condition is satisfied. The default block runs if all the cases don't satisfy the condition.
 
 ```js
@@ -1214,7 +1245,7 @@ switch (weather) {
     console.log(' No need for rain coat.')
 }
 
-// Switch More Examples
+// Routes More Examples
 let dayUserInput = prompt('What day is today ?')
 let day = dayUserInput.toLowerCase()
 

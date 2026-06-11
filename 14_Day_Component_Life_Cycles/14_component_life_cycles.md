@@ -17,6 +17,40 @@
 [<< Day 13](../13_Day_Controlled_Versus_Uncontrolled_Input/13_uncontrolled_input.md) | [Day 15 >>](../15_Third_Party_Packages/15_third_party_packages.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_14.jpg)
+---
+
+## React 19.2.7 Update
+
+> Class lifecycle methods are legacy knowledge. React 19.2.7 production code should translate mount/update/unmount work to `useEffect`, `useLayoutEffect` only for layout reads, and cleanup functions.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+function Countries() {
+  const [countries, setCountries] = useState([])
+
+  useEffect(() => {
+    let ignore = false
+    fetchCountries().then((data) => {
+      if (!ignore) setCountries(data)
+    })
+    return () => {
+      ignore = true
+    }
+  }, [])
+
+  return countries.map((country) => <p key={country.name.common}>{country.name.common}</p>)
+}
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Component Life Cycles](#component-life-cycles)
   - [What is component life cycle](#what-is-component-life-cycle)
@@ -60,7 +94,7 @@ When we have been making a class-based component we used a built-in render metho
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   constructor(props) {
@@ -92,7 +126,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -106,7 +140,7 @@ Look at the snippet of code about constructor and state.
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   constructor(props) {
@@ -128,7 +162,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -138,7 +172,7 @@ As we can understand from the name, this method derives a state from props. The 
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const User = ({ firstName }) => (
   <div>
@@ -175,7 +209,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App firstName='Asabeneh' />)
 ```
 
@@ -185,7 +219,7 @@ The render method is a required method when we create a class-based component. T
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const User = ({ firstName }) => (
   <div>
@@ -217,7 +251,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App firstName='Asabeneh' />)
 ```
 
@@ -227,7 +261,7 @@ As we can understand the name of the method that this method called after compon
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 class App extends Component {
   constructor(props) {
     super(props)
@@ -258,7 +292,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -266,7 +300,7 @@ In the above snippet of code, we saw how to implement setTimeout inside a compon
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   constructor(props) {
@@ -280,7 +314,7 @@ class App extends Component {
 
   componentDidMount() {
     console.log('I am componentDidMount and I will be last to run.')
-    const API_URL = 'https://restcountries.eu/rest/v2/all'
+    const API_URL = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     fetch(API_URL)
       .then((response) => {
         return response.json()
@@ -325,7 +359,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -333,7 +367,7 @@ Sometimes it is better to have a separate method to render the data. See the exa
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   constructor(props) {
@@ -347,7 +381,7 @@ class App extends Component {
 
   componentDidMount() {
     console.log('I am componentDidMount and I will be last to run.')
-    const API_URL = 'https://restcountries.eu/rest/v2/all'
+    const API_URL = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     fetch(API_URL)
       .then((response) => {
         return response.json()
@@ -394,7 +428,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -420,7 +454,7 @@ If the method does not return true the application will never update. This can b
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   constructor(props) {
@@ -448,7 +482,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -457,7 +491,7 @@ Look the example.
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   constructor(props) {
@@ -497,7 +531,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -511,7 +545,7 @@ The componentDidUpdate method takes two parameters: the prevProps and prevState.
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   constructor(props) {
@@ -535,7 +569,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -543,7 +577,7 @@ Let's use the above two life cycle methods together.
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   constructor(props) {
@@ -593,7 +627,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

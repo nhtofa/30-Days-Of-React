@@ -17,6 +17,37 @@
 [<< Day 27](../27_Ref/27_ref.md) | [Day 29>>]()
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_28.jpg)
+---
+
+## React 19.2.7 Update
+
+> The project should be treated as React 19.2.7 production practice: explicit loading/error/empty states, keyboard accessibility, responsive UI, testable hooks, and a production build.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 # Projects
 

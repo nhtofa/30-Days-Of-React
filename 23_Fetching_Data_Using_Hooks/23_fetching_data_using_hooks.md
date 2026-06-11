@@ -17,6 +17,51 @@
 [<< Day 22](../22_Form_Using_Hooks/22_form_using_hooks.md) | [Day 24>>](../24_projects/24_projects.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_23.jpg)
+---
+
+## React 19.2.7 Update
+
+> Fetching in hooks should now include cancellation and stale-response protection. React 19.2.7 also supports the `use` API in Suspense-enabled frameworks and cache invalidation via modern data libraries.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { useEffect, useState } from 'react'
+
+function useCountries() {
+  const [state, setState] = useState({ data: [], error: null, loading: true })
+
+  useEffect(() => {
+    const controller = new AbortController()
+    async function loadCountries() {
+      try {
+        const response = await fetch('https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags', {
+          signal: controller.signal,
+        })
+        if (!response.ok) throw new Error('Failed to load countries')
+        const data = await response.json()
+        setState({ data, error: null, loading: false })
+      } catch (error) {
+        if (error.name !== 'AbortError') setState({ data: [], error, loading: false })
+      }
+    }
+    loadCountries()
+    return () => controller.abort()
+  }, [])
+
+  return state
+}
+```
+
+### Production grade practices
+
+- Abort network requests during cleanup and guard against stale responses.
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Introducing React Hook](#introducing-react-hook)
   - [Basic Hooks](#basic-hooks)
@@ -34,7 +79,7 @@ In the previous sections, you have learned how to fetch data using fetch and axi
 ```js
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
-import ReactDOM, { findDOMNode } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 
 const Country = ({ country: { name, flag, population } }) => {
   return (
@@ -62,7 +107,7 @@ const App = (props) => {
   }, [])
 
   const fetchData = async () => {
-    const url = 'https://restcountries.eu/rest/v2/all'
+    const url = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     try {
       const response = await fetch(url)
       const data = await response.json()
@@ -89,7 +134,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

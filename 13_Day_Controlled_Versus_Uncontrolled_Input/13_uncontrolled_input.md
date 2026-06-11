@@ -17,6 +17,37 @@
 [<< Day 12](../12_Day_Forms/12_forms.md) | [Day 14 >>]()
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_13.jpg)
+---
+
+## React 19.2.7 Update
+
+> Controlled and uncontrolled inputs both remain valid. In React 19.2.7, use controlled state for validation, refs for simple uncontrolled reads, and cleanup ref callbacks when they return functions.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Uncotrolled Components](#uncotrolled-components)
   - [Getting data from an uncontrolled input](#getting-data-from-an-uncontrolled-input)
@@ -36,7 +67,7 @@ An example of uncontrolled component
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   firstName = React.createRef()
@@ -66,7 +97,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -76,7 +107,7 @@ We can grab multiple input data from DOM. We are not directly targeting the DOM 
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   firstName = React.createRef()
@@ -153,7 +184,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

@@ -17,6 +17,38 @@
 [<< Day 20](../20_projects/20_projects.md) | [Day 22>>]()
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_21.jpg)
+---
+
+## React 19.2.7 Update
+
+> Hooks are the default way to write React 19.2.7 apps. Follow the Rules of Hooks, keep effects synchronized with external systems, and avoid effects for pure data derivations.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Abort network requests during cleanup and guard against stale responses.
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Introducing React Hook](#introducing-react-hook)
   - [Basic Hooks](#basic-hooks)
@@ -52,7 +84,7 @@ To use hooks, first we should import the _useState_ hooks from react. The useSta
 ```js
 // index.js
 import React, { useState } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = () => {
   // Declaring new state variable
@@ -66,7 +98,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -77,7 +109,7 @@ In the above example, we used an increment method. Let's also a decrement method
 ```js
 // index.js
 import React, { useState } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = () => {
   // Declaring new state variable
@@ -91,7 +123,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -100,7 +132,7 @@ We can also write separate function instead of writing our function inside the c
 ```js
 // index.js
 import React, { useState } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = () => {
   // Declaring new state variable
@@ -121,7 +153,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -131,7 +163,7 @@ We can start by setting the initial state with cat then when it is clicked it wi
 ```js
 // index.js
 import React, { useState } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 const App = () => {
   // declaring state
   const url =
@@ -162,7 +194,7 @@ const App = () => {
   )
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -171,7 +203,7 @@ Now, let's put all the codes we have so far and also let's implement state using
 ```js
 // index.js
 import React, { useState } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import asabenehImage from './images/asabeneh.jpg'
 import './index.scss'
 
@@ -392,7 +424,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

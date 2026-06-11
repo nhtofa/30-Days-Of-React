@@ -17,6 +17,51 @@
 [<< Day 24](../24_projects/24_projects.md) | [Day 26>>](../26_Context/26_context.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_25.jpg)
+---
+
+## React 19.2.7 Update
+
+> Custom hooks in React 19.2.7 should expose stable, minimal APIs and own their cleanup. Replace removed DOM escape hatches such as `findDOMNode` with refs passed directly to DOM nodes.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { useEffect, useState } from 'react'
+
+function useCountries() {
+  const [state, setState] = useState({ data: [], error: null, loading: true })
+
+  useEffect(() => {
+    const controller = new AbortController()
+    async function loadCountries() {
+      try {
+        const response = await fetch('https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags', {
+          signal: controller.signal,
+        })
+        if (!response.ok) throw new Error('Failed to load countries')
+        const data = await response.json()
+        setState({ data, error: null, loading: false })
+      } catch (error) {
+        if (error.name !== 'AbortError') setState({ data: [], error, loading: false })
+      }
+    }
+    loadCountries()
+    return () => controller.abort()
+  }, [])
+
+  return state
+}
+```
+
+### Production grade practices
+
+- Abort network requests during cleanup and guard against stale responses.
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 # Custom Hooks
 
@@ -27,7 +72,7 @@ We wrote this snippet of code in the previous section and we use useEffect hooks
 ```js
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
-import ReactDOM, { findDOMNode } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 
 const Country = ({ country: { name, flag, population } }) => {
   return (
@@ -55,7 +100,7 @@ const App = (props) => {
   }, [])
 
   const fetchData = async () => {
-    const url = 'https://restcountries.eu/rest/v2/all'
+    const url = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     try {
       const response = await fetch(url)
       const data = await response.json()
@@ -82,7 +127,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -95,7 +140,7 @@ const useFetch = () => {
   const [data, setData] = useState([])
 
   const fetchData = async () => {
-    const url = 'https://restcountries.eu/rest/v2/all'
+    const url = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     try {
       const response = await fetch(url)
       const data = await response.json()
@@ -171,7 +216,7 @@ Now, let's combine everything and make it work.
 
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
-import ReactDOM, { findDOMNode } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import useFetch from './useFetch'
 
 const Country = ({ country: { name, flag, population } }) => {
@@ -192,7 +237,7 @@ const Country = ({ country: { name, flag, population } }) => {
 }
 
 const App = (props) => {
-  const url = 'https://restcountries.eu/rest/v2/all'
+  const url = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
   const data = useFetch(url)
 
   return (
@@ -212,7 +257,7 @@ const App = (props) => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -222,7 +267,7 @@ The useState and useEffect hooks are most common React hooks which you use on da
 
 Note: Continue building the countries application
 
-1 Build the following application using [countries API](https://restcountries.eu/rest/v2/all).
+1 Build the following application using [countries API](https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies).
 [DEMO](https://www.30daysofreact.com/day-23/countries-data)
 
 🎉 CONGRATULATIONS ! 🎉

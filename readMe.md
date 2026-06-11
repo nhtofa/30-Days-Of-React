@@ -1,5 +1,36 @@
 <div>
 <img align="right" width="100%"  src="./images/30_days_of_react.jpg" />
+---
+
+## React 19.2.7 Update
+
+> This repo now targets React 19.2.7 instead of the original React 16.13.1/Create React App stack. The old examples used `ReactDOM.render`, class-first state, and CRA scripts; the updated guidance uses `createRoot`, Vite, hook-first components, React 19 Actions, and production checks.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 </div>
 
 <div align="center">

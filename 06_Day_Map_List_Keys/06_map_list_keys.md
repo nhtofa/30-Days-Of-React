@@ -17,6 +17,37 @@
 [<< Day 5](./../05_Day_Props/05_props.md) | [Day 7 >>](../07_Day_Class_Components/07_class_components.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_6.jpg)
+---
+
+## React 19.2.7 Update
+
+> Lists still use `map`, but React 19.2.7 production code needs stable data IDs for keys; array indexes are only safe for static lists that never reorder, insert, or delete.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Mapping arrays](#mapping-arrays)
   - [Mapping and rendering arrays](#mapping-and-rendering-arrays)
@@ -41,7 +72,7 @@ In the following examples, you will see how we render an array of numbers, an ar
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 const App = () => {
   return (
     <div className='container'>
@@ -54,7 +85,7 @@ const App = () => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -64,7 +95,7 @@ If you check the browser, you will see the numbers are attached together in one 
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const Numbers = ({ numbers }) => {
   // modifying array to array of li JSX
@@ -90,7 +121,7 @@ const App = () => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -100,7 +131,7 @@ Let's see how to map array of arrays
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const skills = [
   ['HTML', 10],
@@ -135,7 +166,7 @@ const App = () => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -145,7 +176,7 @@ Rendering array of objects
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const countries = [
   { name: 'Finland', city: 'Helsinki' },
@@ -181,7 +212,7 @@ const App = () => (
 )
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -191,7 +222,7 @@ Keys help React to identify items which have changed, added, or removed. Keys sh
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const Numbers = ({ numbers }) => {
   // modifying array to array of li JSX
@@ -215,7 +246,7 @@ const App = () => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -223,7 +254,7 @@ Let's also add in key in countries mapping example.
 
 ```js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const countries = [
   { name: 'Finland', city: 'Helsinki' },
@@ -260,7 +291,7 @@ const App = () => (
 )
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

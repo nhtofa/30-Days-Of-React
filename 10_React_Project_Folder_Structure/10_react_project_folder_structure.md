@@ -17,6 +17,37 @@
 [<< Day 9](../09_Day_Conditional_Rendering/09_conditional_rendering.md) | [Day 11 >>](../11_Day_Events/11_events.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_10.jpg)
+---
+
+## React 19.2.7 Update
+
+> The original folder layout reflected CRA. React 19.2.7 production apps should use feature folders, Vite/framework conventions, route-level code splitting, tests near code, and a clear `src/main.jsx` entry.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [React Project Folder Structure and File Naming](#react-project-folder-structure-and-file-naming)
   - [File Naming](#file-naming)
@@ -54,12 +85,12 @@ The index.js is your getaway to connect the component with index.html.
 // src/index.js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const App = () => <h1>Welcome to 30 Days Of React</h1>
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -99,11 +130,11 @@ Now, let's import the App component from the App.js file to index.js.
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import { App } from './App'
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -139,11 +170,11 @@ If a component is exported as default we do not need curly bracket during import
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import App from './App'
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -152,7 +183,7 @@ If you remember, we created the following components so far and we have been put
 ```js
 // index.js
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import asabenehImage from './images'
 import { countriesData } from './data/countries'
 
@@ -435,7 +466,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

@@ -17,6 +17,51 @@
 [<< Day 11](../11_Day_Events/11_events.md) | [Day 13 >>](../13_Day_Controlled_Versus_Uncontrolled_Input/13_uncontrolled_input.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_12.jpg)
+---
+
+## React 19.2.7 Update
+
+> Old examples handled submit/loading/error manually. React 19.2.7 adds Actions, `useActionState`, `useFormStatus`, and `useOptimistic` for production-grade forms and pending UI.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { useActionState } from 'react'
+import { useFormStatus } from 'react-dom'
+
+async function saveProfile(previousState, formData) {
+  const name = formData.get('name')?.toString().trim()
+  if (!name) return { error: 'Name is required' }
+  await api.saveProfile({ name })
+  return { message: 'Profile saved' }
+}
+
+function SubmitButton() {
+  const { pending } = useFormStatus()
+  return <button disabled={pending}>{pending ? 'Saving...' : 'Save'}</button>
+}
+
+function ProfileForm() {
+  const [state, formAction] = useActionState(saveProfile, null)
+  return (
+    <form action={formAction}>
+      <input name='name' aria-label='Name' />
+      <SubmitButton />
+      {state?.error && <p role='alert'>{state.error}</p>}
+    </form>
+  )
+}
+```
+
+### Production grade practices
+
+- Validate on both client and server; never trust form data from the browser.
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Forms](#forms)
   - [Getting data from an input field](#getting-data-from-an-input-field)
@@ -92,7 +137,7 @@ The input element has many attributes such as value, name, id, placeholder, type
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   // declaring state
@@ -130,7 +175,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -142,7 +187,7 @@ In this section we will develop a small form which collect user information. Our
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 class App extends Component {
   // declaring initial state
   state = {
@@ -231,7 +276,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -242,7 +287,7 @@ The above form handles only text types but do have different input field types. 
 ```js
 // index.js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const options = [
   {
@@ -560,7 +605,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -583,7 +628,7 @@ In the following snippet of code, a validation has been implemented the first fi
 ```js
 // index.js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 const options = [
   {
@@ -916,7 +961,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

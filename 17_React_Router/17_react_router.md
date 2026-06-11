@@ -9,1735 +9,306 @@
 
 <sub>Author:
 <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small> October, 2020</small>
+<small> October, 2020; React 19.2.7 refresh</small>
 </sub>
 
 </div>
 
-[<< Day 16](../16_Higher_Order_Component/16_higher_order_component.md) | [Day 18 >>](../18_projects/18_projects.md)
+[<< Day 16](../16_Higher_Order_Component/16_higher_order_component.md) | [Day 18 >>](../18_Fetch_And_Axios/18_fetch_axios.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_17.jpg)
 
-- [React Router](#react-router)
-  - [What is React Router ?](#what-is-react-router-)
-  - [BroswerRouter](#broswerrouter)
-  - [Route](#route)
-  - [Switch](#switch)
-  - [NavLink](#navlink)
-  - [Nested Routing](#nested-routing)
-  - [Redirect](#redirect)
-  - [Prompt](#prompt)
-- [Exercises](#exercises)
-  - [Exercises: Level 1](#exercises-level-1)
-  - [Exercises: Level 2](#exercises-level-2)
-  - [Exercises: Level 3](#exercises-level-3)
+---
 
-# React Router
+## React 19.2.7 Update
 
-## What is React Router ?
+> React Router moved from the old v5 API (`Switch`, `Redirect`, `Prompt`, `component`, `render`, and `exact`) to the current v7 API. The old API is removed from the examples before the modern code below, and the replacement is `Routes`/route objects, `element`, `Navigate`, hooks, loaders, actions, and blockers.
 
-You may have not heard of the word route or router before and it might be necessary to define it here. The literal meaning of route is a path or a way to get to somewhere. The meaning in React is also similar to the literal meaning. React Router is by itself a React component which allows you to navigate between React components.
+### Modern React 19.2.7 pattern
 
-In this section, you will get started how to use React router but it may not have plenty of information about it. In case you prefer to learn from the official website of React Router you can get [here](https://reactrouter.com/web/guides/quick-start).
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 
-As we have cleared out the very beginning that React is a single page application which has only one index.html page in the entire application. When we implement a React Router the different components get render on the index.html page at same time or different time base on different logic and conditions. React Router has different versions and the latest version is React Router 6. We will use React Router version 6 for this challenge. Let's get started by installing the React Router packages.
+const router = createBrowserRouter([
+  { path: '/', element: <Home /> },
+  { path: '/about', element: <About /> },
+  { path: '/challenges/:day', element: <Challenge /> },
+  { path: '*', element: <Navigate to='/' replace /> },
+])
 
-```js
-Asabeneh@DESKTOP-KGC1AKC MINGW64 ~/Desktop/30-days-of-react$ npm install react-router-dom
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>
+)
 ```
 
-Let's implement a simple routing using the boilerplate codes we have been creating in the previous days. First of all, import the _react-router-dom_ and we can extract all the necessary components we need for routing from react-router-dom.
+### Production grade practices
 
-```js
+- Use route-level error boundaries for pages that load data.
+- Use loaders/actions in data routers when route navigation and data fetching belong together.
+- Use `Navigate` for redirects and `useNavigate` for imperative navigation after user actions.
+- Use `NavLink` for navigation UI that needs an active state.
+- Keep routes split by feature so pages can be lazy-loaded.
+- Run `npm run build` before shipping.
+
+---
+
+- [React Router](#react-router)
+  - [Install](#install)
+  - [Creating routes](#creating-routes)
+  - [Layout routes](#layout-routes)
+  - [Navigation links](#navigation-links)
+  - [Route parameters](#route-parameters)
+  - [Redirects and not found pages](#redirects-and-not-found-pages)
+  - [Loaders and actions](#loaders-and-actions)
+  - [Blocking navigation](#blocking-navigation)
+  - [Exercises](#exercises)
+
+## React Router
+
+React Router is a routing library for React applications. It lets a single page application show different screens for different URLs without asking the server for a completely new HTML page each time. In a production application, routing is more than links: routes often own page layout, data loading, form mutations, redirects, error boundaries, and code splitting.
+
+## Install
+
+Use the modern React 19.2.7/Vite setup and install the current router package:
+
+```bash
+npm create vite@latest router-demo -- --template react
+cd router-demo
+npm install react@19.2.7 react-dom@19.2.7 react-router-dom@^7.17.0
+npm run dev
+```
+
+## Creating routes
+
+A route maps a URL path to a React element. The current API uses an `element` instead of old `component` or `render` props.
+
+```jsx
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+
+function Home() {
+  return <h1>Home</h1>
+}
+
+function About() {
+  return <h1>About</h1>
+}
+
+const router = createBrowserRouter([
+  { path: '/', element: <Home /> },
+  { path: '/about', element: <About /> },
+])
+
+function App() {
+  return <RouterProvider router={router} />
+}
+```
+
+## Layout routes
+
+A layout route renders shared UI and an `<Outlet />` where child routes appear.
+
+```jsx
+import { Outlet } from 'react-router-dom'
+
+function RootLayout() {
+  return (
+    <div>
+      <header>30 Days Of React</header>
+      <main>
+        <Outlet />
+      </main>
+    </div>
+  )
+}
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <RootLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'about', element: <About /> },
+    ],
+  },
+])
+```
+
+## Navigation links
+
+Use `Link` for normal navigation and `NavLink` when the active route should be styled.
+
+```jsx
+import { Link, NavLink } from 'react-router-dom'
+
+function Navigation() {
+  return (
+    <nav aria-label='Main navigation'>
+      <NavLink to='/'>Home</NavLink>
+      <NavLink to='/about'>About</NavLink>
+      <Link to='/challenges/17'>Day 17</Link>
+    </nav>
+  )
+}
+```
+
+## Route parameters
+
+Use `useParams` to read dynamic segments from the URL.
+
+```jsx
+import { useParams } from 'react-router-dom'
+
+function Challenge() {
+  const { day } = useParams()
+  return <h1>Challenge day {day}</h1>
+}
+
+const router = createBrowserRouter([
+  { path: '/challenges/:day', element: <Challenge /> },
+])
+```
+
+## Redirects and not found pages
+
+Use `Navigate` for redirects. Use a wildcard route for not found pages.
+
+```jsx
+import { Navigate } from 'react-router-dom'
+
+const router = createBrowserRouter([
+  { path: '/', element: <Home /> },
+  { path: '/start', element: <Navigate to='/' replace /> },
+  { path: '*', element: <NotFound /> },
+])
+```
+
+## Loaders and actions
+
+A loader reads data before a route renders. An action handles route form submissions or mutations. In production this keeps data requirements close to the route that needs them.
+
+```jsx
+import { Form, useLoaderData } from 'react-router-dom'
+
+async function countriesLoader() {
+  const response = await fetch('https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags')
+  if (!response.ok) throw new Error('Could not load countries')
+  return response.json()
+}
+
+function Countries() {
+  const countries = useLoaderData()
+  return countries.map((country) => <p key={country.name.common}>{country.name.common}</p>)
+}
+
+async function contactAction({ request }) {
+  const formData = await request.formData()
+  return { message: `Thank you ${formData.get('name')}` }
+}
+```
+
+## Blocking navigation
+
+The old blocking component was removed. For real forms, use router blockers or framework-specific confirmation patterns and always save drafts before leaving a critical page.
+
+```jsx
+import { useBlocker } from 'react-router-dom'
+
+function useUnsavedChangesPrompt(hasUnsavedChanges) {
+  useBlocker(() => hasUnsavedChanges)
+}
+```
+
+## Complete example
+
+```jsx
 import React from 'react'
+import { createRoot } from 'react-dom/client'
 import {
-  BrowserRouter,
-  Route,
-  NavLink,
-  Routes,
-  Route,
+  createBrowserRouter,
+  RouterProvider,
+  Link,
   NavLink,
   Navigate,
+  Outlet,
   useParams,
-  useNavigate,
-} from 'react-router-dom'
-```
-
-We may not all these components in every project but it is good to know that it exists.
-
-## BroswerRouter
-
-BrowerRouter is a parent component which allows to wrap the application route. Using the BrowserRouter we can access the browser history. Sometimes it can renames as router.
-
-```js
-import React from 'react'
-import { BrowserRouter as Router } from 'react-router-dom'
-```
-
-Let's make make use of BrowserRouter to make a navigation for a React application.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter as Router } from 'react-router-dom'
-
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <h1>React Router DOM</h1>
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-We wrapped our application with BrowserRouter or Router and it works smoothly as it used to be. Let's create Home, About, Contact, Challenge component and route to the different components. In addition to the components, we should import the Route component from react-router-dom.
-
-## Route
-
-The Route component allows to navigate between components. It is a pathway from one component to another.
-The Route component has two required props: the path and component or render.
-The path props is where the component has to be rendered and the component props is the component which has to be rendered in that specific path. To see your component try to request /home route.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter as Router, Route } from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Route path='/home' element={<Home />} />
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-Let's add some more components to our route.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter as Router, Route } from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-const Challenges = (props) => (
-  <div>
-    <h1>30 Days Of React Challenge</h1>
-  </div>
-)
-
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Route path='/home' element={<Home />} />
-          <Route path='/about' element={<About />} />
-          <Route path='/contact' element={<Contact />} />
-          <Route path='/challenges' element={<Challenges />} />
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-As you can see the above example, all the routes have slush(/). We usually make the home with just slush(/), then let's use the slush(/) for home.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter as Router, Route } from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-const Challenges = (props) => (
-  <div>
-    <h1>30 Days Of React Challenge</h1>
-  </div>
-)
-
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Route path='/' element={<Home />} />
-          <Route path='/about' element={<About />} />
-          <Route path='/contact' element={<Contact />} />
-          <Route path='/challenges' element={<Challenges />} />
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-Now if you try to navigate by writing / or /about you will see the home page all the time. The home route has (/) which common to other routes. Since the home is lingering let's find a way to avoid this. We can solve in three ways. One with an attribute exact. If we don't like a URL to have a trailing slush(/about/) we can use strict attribute in addition to exact.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter as Router, Route } from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-const Challenges = (props) => (
-  <div>
-    <h1>30 Days Of React Challenge</h1>
-  </div>
-)
-
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Route path='/' element={<Home />} />
-          <Route path='/about' element={<About />} />
-          <Route path='/contact' element={<Contact />} />
-          <Route path='/challenges' element={<Challenges />} />
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-If we don't like a URL to have a trailing slush, for instance(/about/), we can use strict attribute in addition to exact.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter as Router, Route } from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-const Challenges = (props) => (
-  <div>
-    <h1>30 Days Of React Challenge</h1>
-  </div>
-)
-
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Route path='/' element={<Home />} />
-          <Route exact strict path='/about' element={<About />} />
-          <Route exact strict path='/contact' element={<Contact />} />
-          <Route exact strict path='/challenges' element={<Challenges />} />
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-The other way to avoid the lingering home page is rearranging the routing order and Switch component. Just putting the home route at the bottom.
-
-## Routes
-
-The Routes component selects the best matching Route based on the current URL.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-const Challenges = (props) => (
-  <div>
-    <h1>30 Days Of React Challenge</h1>
-  </div>
-)
-
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Routes>
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route path='/challenges' element={<Challenges />} />
-            <Route path='/' element={<Home />} />
-          </Routes>
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-The route is a kind of ready but so far we are navigating manually by writing each specific route. Let's make use of the NavLink component to be forwarded to each specific route.
-
-## NavLink
-
-The NavLink component allow us to navigate each component. It takes a to required props. The NavLink is a component on top of anchor tag. Clicking on a NavLink does not do a page refresh which is one of the best quality of using a router. See the example below. First, let's implement a navigation for the home page.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import {
-  BrowserRouter as Router,
-  Route, Routes,
-  NavLink,
 } from 'react-router-dom'
 
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-const Challenges = (props) => (
-  <div>
-    <h1>30 Days Of React Challenge</h1>
-  </div>
-)
-
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <ul>
-            <li>
-              <NavLink to='/'>Home</NavLink>
-            </li>
-          </ul>
-
-          <Routes>
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route path='/challenges' element={<Challenges />} />
-            <Route path='/' element={<Home />} />
-          </Routes>
-        </div>
-      </Router>
-    )
-  }
+function Layout() {
+  return (
+    <div>
+      <header>
+        <h1>30 Days Of React</h1>
+        <nav aria-label='Main navigation'>
+          <NavLink to='/'>Home</NavLink>{' '}
+          <NavLink to='/about'>About</NavLink>{' '}
+          <Link to='/challenges/17'>Day 17</Link>
+        </nav>
+      </header>
+      <Outlet />
+    </div>
+  )
 }
 
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
+function Home() {
+  return <h2>Home</h2>
+}
+
+function About() {
+  return <h2>About</h2>
+}
+
+function Challenge() {
+  const { day } = useParams()
+  return <h2>Challenge day {day}</h2>
+}
+
+function NotFound() {
+  return <Navigate to='/' replace />
+}
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'about', element: <About /> },
+      { path: 'challenges/:day', element: <Challenge /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+])
+
+createRoot(document.getElementById('root')).render(<RouterProvider router={router} />)
 ```
 
-Now, lets' implement navigation for all the components.
+## Exercises
 
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import {
-  BrowserRouter as Router,
-  Route, Routes,
-  NavLink,
-} from 'react-router-dom'
+### Exercises: Level 1
 
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-const Challenges = (props) => (
-  <div>
-    <h1>30 Days Of React Challenge</h1>
-  </div>
-)
+1. Install `react-router-dom` in a Vite React 19.2.7 app.
+2. Create pages for Home, About, Contact and Challenges.
+3. Add navigation with `NavLink` and style the active link.
+4. Add a dynamic route `/challenges/:day` and read the day with `useParams`.
 
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <ul>
-            <li>
-              <NavLink to='/'>Home</NavLink>
-            </li>
-            <li>
-              <NavLink to='/about'>About</NavLink>
-            </li>
-            <li>
-              <NavLink to='/contact'>Contact</NavLink>
-            </li>
-            <li>
-              <NavLink to='/challenges'>Challenges</NavLink>
-            </li>
-          </ul>
+### Exercises: Level 2
 
-          <Routes>
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route path='/challenges' element={<Challenges />} />
-            <Route path='/' element={<Home />} />
-          </Routes>
-        </div>
-      </Router>
-    )
-  }
-}
+1. Add a layout route with shared header and footer.
+2. Add a not found route.
+3. Replace one fetch inside a component with a route loader.
+4. Add an error boundary for a route that can fail.
 
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
+### Exercises: Level 3
 
-Our route and navigation works perfectly as long as the route is found. However, if a route is not found it falls to last component. In order to avoid this problem, lets create a separate not found component and put it inside our routing.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import {
-  BrowserRouter as Router,
-  Route, Routes,
-  NavLink,
-} from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-const Challenges = (props) => (
-  <div>
-    <h1>30 Days Of React Challenge</h1>
-  </div>
-)
-const NotFound = (props) => <h1>The page your looking for not found</h1>
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <ul>
-            <li>
-              <NavLink to='/'>Home</NavLink>
-            </li>
-            <li>
-              <NavLink to='/about'>About</NavLink>
-            </li>
-            <li>
-              <NavLink to='/contact'>Contact</NavLink>
-            </li>
-            <li>
-              <NavLink to='/challenges'>Challenges</NavLink>
-            </li>
-          </ul>
-
-          <Routes>
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route path='/challenge' element={<Challenges />} />
-            <Route path='/' element={<Home />} />
-            <Route element={<NotFound />} />
-          </Routes>
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-Let's make a separate component which is responsible for the navigation.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import {
-  BrowserRouter as Router,
-  Route, Routes,
-  NavLink,
-} from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-const Challenges = (props) => (
-  <div>
-    <h1>30 Days Of React Challenge</h1>
-  </div>
-)
-const NotFound = (props) => <h1>The page your looking for not found</h1>
-const Navbar = () => (
-  <ul>
-    <li>
-      <NavLink to='/'>Home</NavLink>
-    </li>
-    <li>
-      <NavLink to='/about'>About</NavLink>
-    </li>
-    <li>
-      <NavLink to='/contact'>Contact</NavLink>
-    </li>
-    <li>
-      <NavLink to='/challenges'>Challenges</NavLink>
-    </li>
-  </ul>
-)
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Navbar />
-          <Routes>
-            <Route element={<NotFound />} />
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route path='/challenge' element={<Challenges />} />
-            <Route path='/' element={<Home />} />
-          </Routes>
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-## Nested Routing
-
-We have implemented a simple navigation using React Router. Now, let's see how we can also nest a route. It possible to have a nested route in React.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import {
-  BrowserRouter as Router,
-  Route, Routes,
-  NavLink,
-} from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-
-const challenges = [
-  {
-    name: '30 Days Of Python',
-    description:
-      '30 Days of Python challenge is a step by step guide to learn Python in 30 days.',
-    status: 'completed',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '20 Nov 2019 - 20 Dec 2019',
-    slug: 'pyhton',
-    url:
-      'https://github.com/https://https://github.com/Asabeneh/30-Days-Of-Python.com/Asabeneh/30-Days-Of-JavaScript/30-Days-Of-React',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Days Of JavaScript',
-    description:
-      '30 Days of JavaScript challenge is a step by step guide to learn JavaScript in 30 days.',
-    status: 'completed',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '1 Jan 2020 - 30 Jan 2020',
-    slug: 'javascript',
-    url: 'https://github.com/Asabeneh/30-Days-Of-JavaScript',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Days Of React',
-    description:
-      '30 Days of React challenge is a step by step guide to learn React in 30 days.',
-    status: 'ongoing',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '1 Oct 2020- 30 Oct 2020',
-    slug: 'react',
-    url: 'https://github.com/Asabeneh/30-Days-Of-React',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 HTML and CSS',
-    description:
-      '30 Days of HTML and CSS challenge is a step by step guide to learn HTML and CSS in 30 days.',
-
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'html-and-css',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 ReactNative',
-    description:
-      '30 Days of ReactNative challenge is a step by step guide to learn ReactNative in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'reactnative',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Data Analysis',
-    description:
-      '30 Days of Data Analysis challenge  is a step by step guide to learn about data, data visualization and data analysis in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'data-analysis',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Machine Learning',
-    description:
-      '30 Days of Machine learning challenge  is a step by step guide to learn data cleaning, machine learning models and predictions in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'machine-learning',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-]
-
-const Challenge = ({
-  challenge: {
-    name,
-    description,
-    status,
-    days,
-    level,
-    duration,
-    author: { firstName, lastName },
-  },
-}) => (
-  <div>
-    <h1>{name}</h1>
-    <p>{level}</p>
-    <p>
-      Author: {firstName} {lastName}
-    </p>
-    {duration && (
-      <>
-        {' '}
-        <small>{duration}</small> <br />
-      </>
-    )}
-    <small>Number of days: {days}</small>
-
-    <p>{description}</p>
-  </div>
-)
-
-const Challenges = () => {
-  // In v6, nested routing allows accessing slug from useParams hook
-  const { slug } = useParams()
-  const challenge = challenges.find((challenge) => challenge.slug === slug)
-
-  return (
-    <div>
-      <h1>30 Days Of React Challenge</h1>
-      <ul>
-        {challenges.map(({ name, slug }) => (
-          <li>
-            <NavLink to={`/challenges/${slug}`}>{name}</NavLink>
-          </li>
-        ))}
-      </ul>
-      <Routes>
-        <Route
-          exact
-          path={'/challenges'}
-          component={() => <h1>Choose any of the challenges</h1>}
-        />
-        <Route
-          path={path}
-          component={(props) => <Challenge challenge={challenge} />}
-        />
-      </Routes>
-    </div>
-  )
-}
-
-const NotFound = (props) => <h1>The page your looking for not found</h1>
-const Navbar = () => (
-  <ul>
-    <li>
-      <NavLink to='/'>Home</NavLink>
-    </li>
-    <li>
-      <NavLink to='/about'>About</NavLink>
-    </li>
-    <li>
-      <NavLink to='/contact'>Contact</NavLink>
-    </li>
-    <li>
-      <NavLink to='/challenges'>Challenges</NavLink>
-    </li>
-  </ul>
-)
-class App extends Component {
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Navbar />
-          <Routes>
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route path='/challenges' element={<Challenges />} />
-            <Route path='/' element={<Home />} />
-            <Route element={<NotFound />} />
-          </Routes>
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-In next part will will cover Prompt, Redirect and withRouter component.
-
-## Navigate
-
-The Navigate component can redirect a user to a different route programmatically based on state or conditions. For instance, if a user is logged in we can show their dashboard, otherwise we redirect them to the login page using the `<Navigate>` component.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import {
-  BrowserRouter as Router,
-  Route, Routes,
-  NavLink,
-  Redirect,
-} from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-
-const challenges = [
-  {
-    name: '30 Days Of Python',
-    description:
-      '30 Days of Python challenge is a step by step guide to learn Python in 30 days.',
-    status: 'completed',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '20 Nov 2019 - 20 Dec 2019',
-    slug: 'pyhton',
-    url:
-      'https://github.com/https://https://github.com/Asabeneh/30-Days-Of-Python.com/Asabeneh/30-Days-Of-JavaScript/30-Days-Of-React',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Days Of JavaScript',
-    description:
-      '30 Days of JavaScript challenge is a step by step guide to learn JavaScript in 30 days.',
-    status: 'completed',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '1 Jan 2020 - 30 Jan 2020',
-    slug: 'javascript',
-    url: 'https://github.com/Asabeneh/30-Days-Of-JavaScript',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Days Of React',
-    description:
-      '30 Days of React challenge is a step by step guide to learn React in 30 days.',
-    status: 'ongoing',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '1 Oct 2020- 30 Oct 2020',
-    slug: 'react',
-    url: 'https://github.com/Asabeneh/30-Days-Of-React',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 HTML and CSS',
-    description:
-      '30 Days of HTML and CSS challenge is a step by step guide to learn HTML and CSS in 30 days.',
-
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'html-and-css',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 ReactNative',
-    description:
-      '30 Days of ReactNative challenge is a step by step guide to learn ReactNative in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'reactnative',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Data Analysis',
-    description:
-      '30 Days of Data Analysis challenge  is a step by step guide to learn about data, data visualization and data analysis in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'data-analysis',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Machine Learning',
-    description:
-      '30 Days of Machine learning challenge  is a step by step guide to learn data cleaning, machine learning models and predictions in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'machine-learning',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-]
-
-const Challenge = ({
-  challenge: {
-    name,
-    description,
-    status,
-    days,
-    level,
-    duration,
-    author: { firstName, lastName },
-  },
-}) => (
-  <div>
-    <h1>{name}</h1>
-    <p>{level}</p>
-    <p>
-      Author: {firstName} {lastName}
-    </p>
-    {duration && (
-      <>
-        {' '}
-        <small>{duration}</small> <br />
-      </>
-    )}
-    <small>Number of days: {days}</small>
-
-    <p>{description}</p>
-  </div>
-)
-
-const Challenges = () => {
-  // In v6, nested routing allows accessing slug from useParams hook
-  const { slug } = useParams()
-  const challenge = challenges.find((challenge) => challenge.slug === slug)
-
-  return (
-    <div>
-      <h1>30 Days Of React Challenge</h1>
-      <ul>
-        {challenges.map(({ name, slug }) => (
-          <li>
-            <NavLink to={`/challenges/${slug}`}>{name}</NavLink>
-          </li>
-        ))}
-      </ul>
-      <Routes>
-        <Route
-          exact
-          path={'/challenges'}
-          component={() => <h1>Choose any of the challenges</h1>}
-        />
-        <Route
-          path={path}
-          component={(props) => <Challenge challenge={challenge} />}
-        />
-      </Routes>
-    </div>
-  )
-}
-
-const NotFound = (props) => <h1>The page your looking for not found</h1>
-const Navbar = ({ username }) => (
-  <ul>
-    <li>
-      <NavLink to='/'>Home</NavLink>
-    </li>
-    <li>
-      <NavLink to='/about'>About</NavLink>
-    </li>
-    <li>
-      <NavLink to='/contact'>Contact</NavLink>
-    </li>
-    <li>
-      <NavLink to={`/user/${username}`}>User</NavLink>
-    </li>
-    <li>
-      <NavLink to='/challenges'>Challenges</NavLink>
-    </li>
-  </ul>
-)
-
-const User = ({ isLoggedIn, handleLogin }) => {
-  const { username } = useParams()
-  return (
-    <div>
-      {isLoggedIn ? (
-        <>
-          <h1>Welcome {username} to the challenge</h1>
-          <small>Now, you can navigate through all the challenges</small> <br />
-        </>
-      ) : (
-        <p>Please login in to access the challenges </p>
-      )}
-      <button onClick={handleLogin}>{isLoggedIn ? 'Logout' : 'Login'}</button>
-    </div>
-  )
-}
-
-const Welcome = ({ handleLogin, isLoggedIn }) => {
-  return (
-    <div>
-      {isLoggedIn ? 'Welcome to the challenge' : <p>Please login in </p>}
-      <button onClick={handleLogin}>{isLoggedIn ? 'Logout' : 'Login'}</button>
-    </div>
-  )
-}
-class App extends Component {
-  state = {
-    isLoggedIn: false,
-    firstName: 'Asabeneh',
-  }
-  handleLogin = () => {
-    this.setState({
-      isLoggedIn: !this.state.isLoggedIn,
-    })
-  }
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Navbar username={this.state.firstName} />
-          <Routes>
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route
-              path='/user/:username'
-              element={
-                <User
-                  {...props}
-                  isLoggedIn={this.state.isLoggedIn}
-                  handleLogin={this.handleLogin}
-                />
-              }
-            />
-            <Route
-              path='/login'
-              element={
-                <Welcome
-                  {...props}
-                  isLoggedIn={this.state.isLoggedIn}
-                  handleLogin={this.handleLogin}
-                />
-              }
-            />
-            <Route
-              path='/challenges'
-              component={(props) => {
-                return this.state.isLoggedIn ? (
-                  <Challenges {...props} />
-                ) : (
-                  <Navigate to='/user/asabeneh' />
-                )
-              }}
-            />
-            <Route path='/' element={<Home />} />
-            <Route element={<NotFound />} />
-          </Routes>
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-## Navigation Guards & Deprecation of Prompt
-
-In React Router v6, the `<Prompt>` component has been deprecated and removed. If you need navigation guards to alert users before leaving a form, you can use the browser's `beforeunload` event, or implement custom navigation interceptors using your own React state or a third-party package.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import {
-  BrowserRouter as Router,
-  Route, Routes,
-  NavLink,
-  Redirect,
-  Prompt,
-} from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-
-const challenges = [
-  {
-    name: '30 Days Of Python',
-    description:
-      '30 Days of Python challenge is a step by step guide to learn Python in 30 days.',
-    status: 'completed',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '20 Nov 2019 - 20 Dec 2019',
-    slug: 'pyhton',
-    url:
-      'https://github.com/https://https://github.com/Asabeneh/30-Days-Of-Python.com/Asabeneh/30-Days-Of-JavaScript/30-Days-Of-React',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Days Of JavaScript',
-    description:
-      '30 Days of JavaScript challenge is a step by step guide to learn JavaScript in 30 days.',
-    status: 'completed',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '1 Jan 2020 - 30 Jan 2020',
-    slug: 'javascript',
-    url: 'https://github.com/Asabeneh/30-Days-Of-JavaScript',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Days Of React',
-    description:
-      '30 Days of React challenge is a step by step guide to learn React in 30 days.',
-    status: 'ongoing',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '1 Oct 2020- 30 Oct 2020',
-    slug: 'react',
-    url: 'https://github.com/Asabeneh/30-Days-Of-React',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 HTML and CSS',
-    description:
-      '30 Days of HTML and CSS challenge is a step by step guide to learn HTML and CSS in 30 days.',
-
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'html-and-css',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 ReactNative',
-    description:
-      '30 Days of ReactNative challenge is a step by step guide to learn ReactNative in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'reactnative',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Data Analysis',
-    description:
-      '30 Days of Data Analysis challenge  is a step by step guide to learn about data, data visualization and data analysis in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'data-analysis',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Machine Learning',
-    description:
-      '30 Days of Machine learning challenge  is a step by step guide to learn data cleaning, machine learning models and predictions in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'machine-learning',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-]
-
-const Challenge = ({
-  challenge: {
-    name,
-    description,
-    status,
-    days,
-    level,
-    duration,
-    author: { firstName, lastName },
-  },
-}) => (
-  <div>
-    <h1>{name}</h1>
-    <p>{level}</p>
-    <p>
-      Author: {firstName} {lastName}
-    </p>
-    {duration && (
-      <>
-        {' '}
-        <small>{duration}</small> <br />
-      </>
-    )}
-    <small>Number of days: {days}</small>
-
-    <p>{description}</p>
-  </div>
-)
-
-const Challenges = () => {
-  // In v6, nested routing allows accessing slug from useParams hook
-  const { slug } = useParams()
-  const challenge = challenges.find((challenge) => challenge.slug === slug)
-
-  return (
-    <div>
-      <h1>30 Days Of React Challenge</h1>
-      <ul>
-        {challenges.map(({ name, slug }) => (
-          <li>
-            <NavLink to={`/challenges/${slug}`}>{name}</NavLink>
-          </li>
-        ))}
-      </ul>
-      <Routes>
-        <Route
-          exact
-          path={'/challenges'}
-          component={() => <h1>Choose any of the challenges</h1>}
-        />
-        <Route
-          path={path}
-          component={(props) => <Challenge challenge={challenge} />}
-        />
-      </Routes>
-    </div>
-  )
-}
-
-const NotFound = (props) => <h1>The page your looking for not found</h1>
-const Navbar = ({ username }) => (
-  <ul>
-    <li>
-      <NavLink to='/'>Home</NavLink>
-    </li>
-    <li>
-      <NavLink to='/about'>About</NavLink>
-    </li>
-    <li>
-      <NavLink to='/contact'>Contact</NavLink>
-    </li>
-    <li>
-      <NavLink to={`/user/${username}`}>User</NavLink>
-    </li>
-    <li>
-      <NavLink to='/challenges'>Challenges</NavLink>
-    </li>
-  </ul>
-)
-
-const User = ({ isLoggedIn, handleLogin }) => {
-  const { username } = useParams()
-  return (
-    <div>
-      {isLoggedIn ? (
-        <>
-          <h1>Welcome {username} to the challenge</h1>
-          <small>Now, you can navigate through all the challenges</small> <br />
-        </>
-      ) : (
-        <p>Please login in to access the challenges </p>
-      )}
-      <button onClick={handleLogin}>{isLoggedIn ? 'Logout' : 'Login'}</button>
-    </div>
-  )
-}
-
-const Welcome = ({ handleLogin, isLoggedIn }) => {
-  return (
-    <div>
-      {isLoggedIn ? 'Welcome to the challenge' : <p>Please login in </p>}
-      <button onClick={handleLogin}>{isLoggedIn ? 'Logout' : 'Login'}</button>
-    </div>
-  )
-}
-class App extends Component {
-  state = {
-    isLoggedIn: false,
-    firstName: 'Asabeneh',
-  }
-  handleLogin = () => {
-    this.setState({
-      isLoggedIn: !this.state.isLoggedIn,
-    })
-  }
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Navbar username={this.state.firstName} />
-          <Prompt message='Are you sure you want to leave?' />
-
-          <Routes>
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route
-              path='/user/:username'
-              element={
-                <User
-                  {...props}
-                  isLoggedIn={this.state.isLoggedIn}
-                  handleLogin={this.handleLogin}
-                />
-              }
-            />
-            <Route
-              path='/login'
-              element={
-                <Welcome
-                  {...props}
-                  isLoggedIn={this.state.isLoggedIn}
-                  handleLogin={this.handleLogin}
-                />
-              }
-            />
-            <Route
-              path='/challenges'
-              component={(props) => {
-                return this.state.isLoggedIn ? (
-                  <Challenges {...props} />
-                ) : (
-                  <Navigate to='/user/asabeneh' />
-                )
-              }}
-            />
-            <Route path='/' element={<Home />} />
-            <Route element={<NotFound />} />
-          </Routes>
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-Instead of without condition, let's inform the user if he really wants to log out by adding checking some condition using a call back function inside the message.
-
-```js
-import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
-import {
-  BrowserRouter as Router,
-  Route, Routes,
-  NavLink,
-  Redirect,
-  Prompt,
-} from 'react-router-dom'
-
-// Home component
-const Home = (props) => <h1>Welcome Home</h1>
-// About component
-const About = (props) => <h1>About Us</h1>
-// Contact component
-const Contact = (props) => <h1>Contact us</h1>
-// Challenge component
-
-const challenges = [
-  {
-    name: '30 Days Of Python',
-    description:
-      '30 Days of Python challenge is a step by step guide to learn Python in 30 days.',
-    status: 'completed',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '20 Nov 2019 - 20 Dec 2019',
-    slug: 'pyhton',
-    url:
-      'https://github.com/https://https://github.com/Asabeneh/30-Days-Of-Python.com/Asabeneh/30-Days-Of-JavaScript/30-Days-Of-React',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Days Of JavaScript',
-    description:
-      '30 Days of JavaScript challenge is a step by step guide to learn JavaScript in 30 days.',
-    status: 'completed',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '1 Jan 2020 - 30 Jan 2020',
-    slug: 'javascript',
-    url: 'https://github.com/Asabeneh/30-Days-Of-JavaScript',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Days Of React',
-    description:
-      '30 Days of React challenge is a step by step guide to learn React in 30 days.',
-    status: 'ongoing',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '1 Oct 2020- 30 Oct 2020',
-    slug: 'react',
-    url: 'https://github.com/Asabeneh/30-Days-Of-React',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 HTML and CSS',
-    description:
-      '30 Days of HTML and CSS challenge is a step by step guide to learn HTML and CSS in 30 days.',
-
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'html-and-css',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 ReactNative',
-    description:
-      '30 Days of ReactNative challenge is a step by step guide to learn ReactNative in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'reactnative',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Data Analysis',
-    description:
-      '30 Days of Data Analysis challenge  is a step by step guide to learn about data, data visualization and data analysis in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'data-analysis',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-  {
-    name: '30 Machine Learning',
-    description:
-      '30 Days of Machine learning challenge  is a step by step guide to learn data cleaning, machine learning models and predictions in 30 days.',
-    status: 'coming',
-    days: 30,
-    level: 'Beginners to Advanced',
-    duration: '',
-    slug: 'machine-learning',
-    url: '',
-    author: {
-      firstName: 'Asabeneh',
-      lastName: 'Yetayeh',
-    },
-  },
-]
-
-const Challenge = ({
-  challenge: {
-    name,
-    description,
-    status,
-    days,
-    level,
-    duration,
-    author: { firstName, lastName },
-  },
-}) => (
-  <div>
-    <h1>{name}</h1>
-    <p>{level}</p>
-    <p>
-      Author: {firstName} {lastName}
-    </p>
-    {duration && (
-      <>
-        {' '}
-        <small>{duration}</small> <br />
-      </>
-    )}
-    <small>Number of days: {days}</small>
-
-    <p>{description}</p>
-  </div>
-)
-
-const Challenges = () => {
-  // In v6, nested routing allows accessing slug from useParams hook
-  const { slug } = useParams()
-  const challenge = challenges.find((challenge) => challenge.slug === slug)
-
-  return (
-    <div>
-      <h1>30 Days Of React Challenge</h1>
-      <ul>
-        {challenges.map(({ name, slug }) => (
-          <li>
-            <NavLink to={`/challenges/${slug}`}>{name}</NavLink>
-          </li>
-        ))}
-      </ul>
-      <Routes>
-        <Route
-          exact
-          path={'/challenges'}
-          component={() => <h1>Choose any of the challenges</h1>}
-        />
-        <Route
-          path={path}
-          component={(props) => <Challenge challenge={challenge} />}
-        />
-      </Routes>
-    </div>
-  )
-}
-
-const NotFound = (props) => <h1>The page your looking for not found</h1>
-const Navbar = ({ username }) => (
-  <ul>
-    <li>
-      <NavLink to='/'>Home</NavLink>
-    </li>
-    <li>
-      <NavLink to='/about'>About</NavLink>
-    </li>
-    <li>
-      <NavLink to='/contact'>Contact</NavLink>
-    </li>
-    <li>
-      <NavLink to={`/user/${username}`}>User</NavLink>
-    </li>
-    <li>
-      <NavLink to='/challenges'>Challenges</NavLink>
-    </li>
-  </ul>
-)
-
-const User = ({ isLoggedIn, handleLogin }) => {
-  const { username } = useParams()
-  return (
-    <div>
-      {isLoggedIn ? (
-        <>
-          <h1>Welcome {username} to the challenge</h1>
-          <small>Now, you can navigate through all the challenges</small> <br />
-        </>
-      ) : (
-        <p>Please login in to access the challenges </p>
-      )}
-      <button onClick={handleLogin}>{isLoggedIn ? 'Logout' : 'Login'}</button>
-    </div>
-  )
-}
-
-const Welcome = ({ handleLogin, isLoggedIn }) => {
-  return (
-    <div>
-      {isLoggedIn ? 'Welcome to the challenge' : <p>Please login in </p>}
-      <button onClick={handleLogin}>{isLoggedIn ? 'Logout' : 'Login'}</button>
-    </div>
-  )
-}
-class App extends Component {
-  state = {
-    isLoggedIn: false,
-    firstName: 'Asabeneh',
-  }
-  handleLogin = () => {
-    this.setState({
-      isLoggedIn: !this.state.isLoggedIn,
-    })
-  }
-  render() {
-    return (
-      <Router>
-        <div className='App'>
-          <Navbar username={this.state.firstName} />
-
-          <Prompt
-            message={({ pathname }) => {
-              return this.state.isLoggedIn &&
-                pathname.includes('/user/Asabeneh')
-                ? 'Are you sure you want to logout?'
-                : true
-            }}
-          />
-
-          <Routes>
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route
-              path='/user/:username'
-              element={
-                <User
-                  {...props}
-                  isLoggedIn={this.state.isLoggedIn}
-                  handleLogin={this.handleLogin}
-                />
-              }
-            />
-            <Route
-              path='/login'
-              element={
-                <Welcome
-                  {...props}
-                  isLoggedIn={this.state.isLoggedIn}
-                  handleLogin={this.handleLogin}
-                />
-              }
-            />
-            <Route
-              path='/challenges'
-              component={(props) => {
-                return this.state.isLoggedIn ? (
-                  <Challenges {...props} />
-                ) : (
-                  <Navigate to='/user/asabeneh' />
-                )
-              }}
-            />
-            <Route path='/' element={<Home />} />
-            <Route element={<NotFound />} />
-          </Routes>
-        </div>
-      </Router>
-    )
-  }
-}
-
-const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
-root.render(<App />)
-```
-
-# Exercises
-
-## Exercises: Level 1
-
-1. What package do you use to implement routing in react?
-2. What is the default export in react-router-dom?
-3. What is the use of the following Components(Route, NavLink, Switch, Redirect, Prompt)
-
-## Exercises: Level 2
-
-Now, you know about React router. Build your portfolio with React and implement React router for navigation.
-
-## Exercises: Level 3
-
-coming
+1. Build a small dashboard with nested routes.
+2. Add an action-based form to create a resource.
+3. Add loading, error and empty states.
+4. Run `npm run build` and fix all errors before pushing your solution.
 
 🎉 CONGRATULATIONS ! 🎉
 
-[<< Day 16](../16_Higher_Order_Component/16_higher_order_component.md) | [Day 18 >>](../18_projects/18_projects.md)
+[<< Day 16](../16_Higher_Order_Component/16_higher_order_component.md) | [Day 18 >>](../18_Fetch_And_Axios/18_fetch_axios.md)

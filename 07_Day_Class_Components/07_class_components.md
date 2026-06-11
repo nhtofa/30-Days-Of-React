@@ -17,6 +17,40 @@
 [<< Day 6](../06_Day_Map_List_Keys/06_map_list_keys.md) | [Day 8 >>](../08_Day_States/08_states.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_7.jpg)
+---
+
+## React 19.2.7 Update
+
+> Class components still run in React 19.2.7 for legacy maintenance, but new production code should use function components and hooks. Keep class examples only to understand older codebases.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+function Countries() {
+  const [countries, setCountries] = useState([])
+
+  useEffect(() => {
+    let ignore = false
+    fetchCountries().then((data) => {
+      if (!ignore) setCountries(data)
+    })
+    return () => {
+      ignore = true
+    }
+  }, [])
+
+  return countries.map((country) => <p key={country.name.common}>{country.name.common}</p>)
+}
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Class Components](#class-components)
   - [Accessing props in Class components](#accessing-props-in-class-components)
@@ -53,7 +87,7 @@ Functional React component
 // index.js
 
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 // Header Component
 // Functional component
 const Header = () => (
@@ -68,7 +102,7 @@ const Header = () => (
   </header>
 )
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<Header />)
 ```
 
@@ -78,7 +112,7 @@ Class based React component is a child of React.Component and it has a built-in 
 //index.js
 
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // class based component
 class Header extends React.Component {
@@ -98,7 +132,7 @@ class Header extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<Header />)
 ```
 
@@ -108,7 +142,7 @@ Let's see the above component with a constructor
 //index.js
 
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // class base component
 class Header extends React.Component {
@@ -131,7 +165,7 @@ class Header extends React.Component {
   }
 }
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<Header />)
 ```
 
@@ -253,7 +287,7 @@ Let's put all the class based components together in one file.
 //index.js
 
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // class base component
 class Header extends React.Component {
@@ -344,7 +378,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -356,7 +390,7 @@ We stated that props is a means to send data from on component to another or we 
 // index.js
 
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // class based component
 class Header extends React.Component {
@@ -399,7 +433,7 @@ const App = () => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -409,7 +443,7 @@ As you can see in the above example, to get the data out from props we have writ
 // index.js
 
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // class based component
 class Header extends React.Component {
@@ -462,7 +496,7 @@ const App = () => {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -472,7 +506,7 @@ As you can see, the above code cleaner than the previous. Now, let's clean all t
 // index.js
 
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // class based component
 class Header extends React.Component {
@@ -581,7 +615,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -595,7 +629,7 @@ Let's add a method on this component.
 //index.js
 
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 // class based component
 class Header extends React.Component {
@@ -619,7 +653,7 @@ class Header extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<Header />)
 ```
 
@@ -631,7 +665,7 @@ Now, let's the code we had add all the necessary methods.
 // index.js
 
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import asabenehImage from './images/asabeneh.jpg'
 
 // Fuction to show month date year
@@ -820,7 +854,7 @@ class App extends React.Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 

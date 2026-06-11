@@ -17,6 +17,37 @@
 [<< Day 1](../01_Day_JavaScript_Refresher/01_javascript_refresher.md) | [Day 3 >>](../03_Day_Setting_Up/03_setting_up.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_2.jpg)
+---
+
+## React 19.2.7 Update
+
+> The old version text said React 16.13.1 and linked to `reactjs.org`; React 19.2.7 is the current npm version here, and the official docs are now at `react.dev`.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Getting Started React](#getting-started-react)
   - [1. What is React?](#1-what-is-react)
@@ -56,7 +87,7 @@ Once in a while you may need different dummy data to work with React. You can us
 
 ### 1. What is React?
 
-React is a JavaScript library for building a reusable user interface(UI). It was initially released on May 29, 2013. The current version is 16.13.1 and somehow it is stable. React was created by Facebook. React makes creating UI components very easy. The official React documentation can be found [here](https://reactjs.org/docs/getting-started.html). When we work with React we do not interact directly with the DOM. React has its own way to handle the DOM(Document Object Model) manipulation. React uses its virtual DOM to make new changes and it updates only the element, that needs changing. Do not directly interact with DOM when you build a React Application and leave the DOM manipulation job for the React virtual DOM. In this challenge, we will develop 10-15 web applications using React. A web application, or a website, is made of buttons, links, forms with different input fields, header, footer, sections, articles, texts, images, audios, videos and boxes with different shapes. We use react to make a reusable UI components of a website.
+React is a JavaScript library for building a reusable user interface(UI). It was initially released on May 29, 2013. The current version is 19.2.7 and somehow it is stable. React was created by Facebook. React makes creating UI components very easy. The official React documentation can be found [here](https://react.dev/learn). When we work with React we do not interact directly with the DOM. React has its own way to handle the DOM(Document Object Model) manipulation. React uses its virtual DOM to make new changes and it updates only the element, that needs changing. Do not directly interact with DOM when you build a React Application and leave the DOM manipulation job for the React virtual DOM. In this challenge, we will develop 10-15 web applications using React. A web application, or a website, is made of buttons, links, forms with different input fields, header, footer, sections, articles, texts, images, audios, videos and boxes with different shapes. We use react to make a reusable UI components of a website.
 
 To summarize:
 
@@ -65,9 +96,9 @@ To summarize:
 - React is a JavaScript library for building user interfaces
 - React is used to build single page applications - An application which has only one HTML page.
 - React allows us to create reusable UI components
-- React latest release is 16.13.1
-- [React versions](https://reactjs.org/versions/)
-- React official documentation can be found [here](https://reactjs.org/docs/getting-started.html)
+- React latest release is 19.2.7
+- [React versions](https://github.com/facebook/react/releases)
+- React official documentation can be found [here](https://react.dev/learn)
 
 ### 2. Why React?
 
@@ -183,7 +214,7 @@ We comment codes for different reasons and it is also good to know how to commen
 
 #### Rendering a JSX Element
 
-To render a JSX element to HTML document, we should first create an index HTML. The index.html is the only HTML file you will have in any React Application. That is why we say that every React Application is a single page application. Let us create an index.html file. We can get started with React in two ways - either by using CDN or create-react-app. The create-react-app creates a React project boilerplate outbox and because of that, many people do have a hard time to understand how React works. In order to make things clear for absolute beginners I would like to start with a CDN. We use CDN only in this section and we will use the create-reap-app in the rest of the challenge and I also recommend you to use only create-react-app all the time.
+To render a JSX element to HTML document, we should first create an index HTML. The index.html is the only HTML file you will have in any React Application. That is why we say that every React Application is a single page application. Let us create an index.html file. We can get started with React in two ways - either by using CDN or Vite React starter. The Vite React starter creates a React project boilerplate outbox and because of that, many people do have a hard time to understand how React works. In order to make things clear for absolute beginners I would like to start with a CDN. We use CDN only in this section and we will use the create-reap-app in the rest of the challenge and I also recommend you to use only Vite React starter all the time.
 
 ```html
 <!DOCTYPE html>
@@ -285,9 +316,9 @@ Now, you knew JSX and JSX element. Let us render the JSX element on the browser,
       // JSX element
       const jsxElement = <h1>I am a JSX element</h1>
 
-      // we render the JSX element using the ReactDOM package
+      // we render the JSX element using the React 19 createRoot API
       // ReactDOM has the render method and the render method takes two arguments
-      const root = ReactDOM.createRoot(rootElement)
+      const root = createRoot(rootElement)
       root.render(jsxElement)
     </script>
   </body>
@@ -335,9 +366,9 @@ Let us render more content. To render more content, the JSX element should have 
         </header>
       )
 
-      // we render the JSX element using the ReactDOM package
+      // we render the JSX element using the React 19 createRoot API
       // ReactDOM has the render method and the render method takes two arguments
-      const root = ReactDOM.createRoot(rootElement)
+      const root = createRoot(rootElement)
       root.render(header)
     </script>
   </body>
@@ -484,12 +515,12 @@ Now, let us put everything together and render it to the browser. [Live on code 
         </div>
       )
 
-      // we render the JSX element using the ReactDOM package
+      // we render the JSX element using the React 19 createRoot API
       // ReactDOM has the render method and the render method takes two argument
-      const root = ReactDOM.createRoot(rootElement)
+      const root = createRoot(rootElement)
       root.render(app)
       // or
-      //  const root = ReactDOM.createRoot(main, footer], rootElement)
+      //  const root = createRoot(main, footer], rootElement)
       //  root.render([header)
     </script>
   </body>
@@ -642,8 +673,8 @@ Now, you know how to use the inline style and how to use className. Let us style
         </div>
       )
 
-      // we render the JSX element using the ReactDOM package
-      const root = ReactDOM.createRoot(rootElement)
+      // we render the JSX element using the React 19 createRoot API
+      const root = createRoot(rootElement)
       root.render(app)
     </script>
   </body>
@@ -814,8 +845,8 @@ Instead of style object using regular styling method is more easy than the one a
         </div>
       )
 
-      // we render the JSX element using the ReactDOM package
-      const root = ReactDOM.createRoot(rootElement)
+      // we render the JSX element using the React 19 createRoot API
+      const root = createRoot(rootElement)
       root.render(app)
     </script>
   </body>
@@ -1126,8 +1157,8 @@ Now, let us put everything together. Here, in the example below, the data is inj
         </div>
       )
 
-      // we render the JSX element using the ReactDOM package
-      const root = ReactDOM.createRoot(rootElement)
+      // we render the JSX element using the React 19 createRoot API
+      const root = createRoot(rootElement)
       root.render(app)
     </script>
   </body>
@@ -1338,8 +1369,8 @@ In the following code example, the list is now containing list elements and it i
         </div>
       )
 
-      // we render the JSX element using the ReactDOM package
-      const root = ReactDOM.createRoot(rootElement)
+      // we render the JSX element using the React 19 createRoot API
+      const root = createRoot(rootElement)
       root.render(app)
     </script>
   </body>
@@ -1545,8 +1576,8 @@ As you can see above, now the lists are formatted properly, but there is a warni
         </div>
       )
 
-      // we render the JSX element using the ReactDOM package
-      const root = ReactDOM.createRoot(rootElement)
+      // we render the JSX element using the React 19 createRoot API
+      const root = createRoot(rootElement)
       root.render(app)
     </script>
   </body>
@@ -1555,7 +1586,7 @@ As you can see above, now the lists are formatted properly, but there is a warni
 
 ![Removing the warning ](../images/removing_unique_id_warning.png)
 
-Now, you have a very good understanding of how to create JSX elements and also how to inject data to JSX. In the next section, we will talk about how to use create-react-app and components. Components are more powerful and useful than JSX.
+Now, you have a very good understanding of how to create JSX elements and also how to inject data to JSX. In the next section, we will talk about how to use Vite React starter and components. Components are more powerful and useful than JSX.
 
 🌕 You are awesome. You have just completed day 2 challenges and you are two steps ahead on your way to greatness. Now do some exercises for your brain and for your muscle.
 

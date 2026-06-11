@@ -17,6 +17,37 @@
 [<< Day 14](../14_Day_Component_Life_Cycles/14_component_life_cycles.md) | [Day 16 >>](../16_Higher_Order_Component/16_higher_order_component.md)
 
 ![30 Days of React banner](../images/30_days_of_react_banner_day_15.jpg)
+---
+
+## React 19.2.7 Update
+
+> The old stack installed CRA-era packages. For React 19.2.7, choose maintained packages, verify peer dependency support for React 19, tree-shake imports, and prefer platform APIs when they are enough.
+
+### Modern React 19.2.7 pattern
+
+```jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+function App() {
+  return <main>30 Days Of React with React 19.2.7</main>
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
+```
+
+### Production grade practices
+
+- Run `npm run build` before shipping and fix warnings instead of ignoring them.
+- Use semantic HTML, labels, keyboard support and visible loading/error/empty states.
+- Keep components small, pure and testable; move side effects to hooks or route/data layers.
+
+---
+
 
 - [Third Party Packages](#third-party-packages)
   - [NPM or Yarn](#npm-or-yarn)
@@ -114,7 +145,7 @@ export default Header
 // App.js
 
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import './styles/header.scss
 
 class App extends Component {
@@ -128,7 +159,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -183,7 +214,7 @@ export default Header
 // App.js
 
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import './styles/header.scss
 
 class App extends Component {
@@ -197,7 +228,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -222,14 +253,14 @@ import React, { Component } from 'react'
 // axios is a package which
 // send requests to a server to fetch data
 import axios from 'axios'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   state = {
     data: [],
   }
   componentDidMount() {
-    const API_URL = 'https://restcountries.eu/rest/v2/all'
+    const API_URL = 'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags,languages,currencies'
     axios
       .get(API_URL)
       .then((response) => {
@@ -281,7 +312,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -306,7 +337,7 @@ Asabeneh@DESKTOP-KGC1AKC MINGW64 ~/Desktop/30-days-of-react$ yarn add react-icon
 ```js
 import React, { Component } from 'react'
 import axios from 'axios'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import moment from 'moment'
 import {
   TiSocialLinkedinCircular,
@@ -340,7 +371,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -354,7 +385,7 @@ npm install moment
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 
 class App extends Component {
   render() {
@@ -370,7 +401,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
@@ -380,7 +411,7 @@ It uses a tagged template literals to style a component. It removes the mapping 
 
 ```js
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import styled from 'styled-components'
 
 const Title = styled.h1`
@@ -413,7 +444,7 @@ class App extends Component {
 }
 
 const rootElement = document.getElementById('root')
-const root = ReactDOM.createRoot(rootElement)
+const root = createRoot(rootElement)
 root.render(<App />)
 ```
 
