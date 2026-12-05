@@ -1,6 +1,6 @@
 # 30 Days of React App: Day 17
 
-> React 19.2.7 update: the old boilerplate used Create React App, `react-scripts`, and `npm start`; this boilerplate now uses Vite with React 19.2.7 and `createRoot`.
+> React 19.2.9 update: the old boilerplate used Create React App, `react-scripts`, and `npm start`; this boilerplate now uses Vite with React 19.2.9 and `createRoot`.
 
 In the project directory, install dependencies and start the project:
 
@@ -18,6 +18,6 @@ npm run preview
 
 Production checklist:
 
-- Keep `react` and `react-dom` pinned together at `19.2.7`.
+- Keep `react` and `react-dom` pinned together at `19.2.9`.
 - Use `createRoot` from `react-dom/client`; do not use removed `ReactDOM.render`.
 - Run `npm run build` before sharing a solution.
