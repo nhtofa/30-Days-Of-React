@@ -194,6 +194,8 @@ We comment codes for different reasons and it is also good to know how to commen
 
 #### Rendering a JSX Element
 
+The standalone examples below use the React 18.3.1 browser bundles. Keep the exact CDN URLs and integrity hashes together. The bundled exercises use React 19.
+
 To render a JSX element to HTML document, we should first create an index HTML. The index.html is the only HTML file you will have in any React Application. That is why we say that every React Application is a single page application. Let us create an index.html file. We can get started with React in two ways - either by using CDN or create-react-app. The create-react-app creates a React project boilerplate outbox and because of that, many people do have a hard time to understand how React works. In order to make things clear for absolute beginners I would like to start with a CDN. We use CDN only in this section and we will use the create-reap-app in the rest of the challenge and I also recommend you to use only create-react-app all the time.
 
 ```html
@@ -226,7 +228,11 @@ As you can see from the above index.html, we have one div with a class root and 
 
   <body>
     <div class="root"></div>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       // our code goes here
     </script>
@@ -249,14 +255,20 @@ The babel library is linked to our document and now we can make use of it. The n
     <div class="root"></div>
 
     <script
-      crossorigin
-      src="https://unpkg.com/react@19/umd/react.development.js"
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
     ></script>
     <script
-      crossorigin
-      src="https://unpkg.com/react-dom@19/umd/react-dom.development.js"
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
     ></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       console.log(React)
     </script>
@@ -281,14 +293,20 @@ Now, you knew JSX and JSX element. Let us render the JSX element on the browser,
     <div class="root"></div>
 
     <script
-      crossorigin
-      src="https://unpkg.com/react@19/umd/react.development.js"
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
     ></script>
     <script
-      crossorigin
-      src="https://unpkg.com/react-dom@19/umd/react-dom.development.js"
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
     ></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       // To get the root element from the HTML document
       const rootElement = document.querySelector('.root')
@@ -323,14 +341,20 @@ Let us render more content. To render more content, the JSX element should have 
     <div class="root"></div>
 
     <script
-      crossorigin
-      src="https://unpkg.com/react@19/umd/react.development.js"
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
     ></script>
     <script
-      crossorigin
-      src="https://unpkg.com/react-dom@19/umd/react-dom.development.js"
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
     ></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       // To get the root element from the HTML document
       const rootElement = document.querySelector('.root')
@@ -444,14 +468,20 @@ Now, let us put everything together and render it to the browser. [Live on code 
     <div class="root"></div>
 
     <script
-      crossorigin
-      src="https://unpkg.com/react@19/umd/react.development.js"
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
     ></script>
     <script
-      crossorigin
-      src="https://unpkg.com/react-dom@19/umd/react-dom.development.js"
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
     ></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       // To get the root element from the HTML document
       const rootElement = document.querySelector('.root')
@@ -586,14 +616,20 @@ Now, you know how to use the inline style and how to use className. Let us style
     <div class="root"></div>
 
     <script
-      crossorigin
-      src="https://unpkg.com/react@19/umd/react.development.js"
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
     ></script>
     <script
-      crossorigin
-      src="https://unpkg.com/react-dom@19/umd/react-dom.development.js"
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
     ></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       // To get the root element from the HTML document
       const rootElement = document.querySelector('.root')
@@ -762,14 +798,20 @@ Instead of style object using regular styling method is more easy than the one a
     <div class="root"></div>
 
     <script
-      crossorigin
-      src="https://unpkg.com/react@19/umd/react.development.js"
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
     ></script>
     <script
-      crossorigin
-      src="https://unpkg.com/react-dom@19/umd/react-dom.development.js"
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
     ></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       // To get the root element from the HTML document
       const rootElement = document.querySelector('.root')
@@ -1041,14 +1083,20 @@ Now, let us put everything together. Here, in the example below, the data is inj
     <div class="root"></div>
 
     <script
-      crossorigin
-      src="https://unpkg.com/react@19/umd/react.development.js"
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
     ></script>
     <script
-      crossorigin
-      src="https://unpkg.com/react-dom@19/umd/react-dom.development.js"
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
     ></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       // To get the root element from the HTML document
       const rootElement = document.querySelector('.root')
@@ -1252,14 +1300,20 @@ In the following code example, the list is now containing list elements and it i
     <div class="root"></div>
 
     <script
-      crossorigin
-      src="https://unpkg.com/react@19/umd/react.development.js"
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
     ></script>
     <script
-      crossorigin
-      src="https://unpkg.com/react-dom@19/umd/react-dom.development.js"
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
     ></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       // To get the root element from the HTML document
       const rootElement = document.querySelector('.root')
@@ -1459,14 +1513,20 @@ As you can see above, now the lists are formatted properly, but there is a warni
     <div class="root"></div>
 
     <script
-      crossorigin
-      src="https://unpkg.com/react@19/umd/react.development.js"
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
     ></script>
     <script
-      crossorigin
-      src="https://unpkg.com/react-dom@19/umd/react-dom.development.js"
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
     ></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.17/babel.min.js"
+      integrity="sha384-YGfcJDvLhKqG0hWbhNi81N3HCJXIN0VfOhwsGfoOOGPwn+r2NmJSmM7XQaZiE5MC"
+      crossorigin="anonymous"
+    ></script>
     <script type="text/babel">
       // To get the root element from the HTML document
       const rootElement = document.querySelector('.root')
